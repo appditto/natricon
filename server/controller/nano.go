@@ -11,7 +11,6 @@ import (
 	"github.com/appditto/natricon/server/utils"
 	"github.com/bsm/redislock"
 	"github.com/golang/glog"
-	socketio "github.com/googollee/go-socket.io"
 )
 
 // Donations at or above this threshold will award "vip" status for 30 days
@@ -22,7 +21,7 @@ const donationReRandomAmount = "1234567891234567891234567891"
 
 type NanoController struct {
 	RPCClient       *net.RPCClient
-	SIOServer       *socketio.Server
+	SocketHub       *net.SocketHub
 	DonationAccount string
 }
 
@@ -69,7 +68,7 @@ func (nc NanoController) Callback(confirmationResponse net.ConfirmationResponse)
 				"account": block["account"].(string),
 				"nonce":   strconv.Itoa(newNonce),
 			}
-			nc.SIOServer.BroadcastToRoom("", "bcast", "randomize_event", data)
+			nc.SocketHub.Broadcast("randomize_event", data)
 			// Refund amount
 			wallet := utils.GetEnv("WALLET_ID", "")
 			if wallet == "" {
@@ -103,8 +102,9 @@ func (nc NanoController) Callback(confirmationResponse net.ConfirmationResponse)
 			data := map[string]string{
 				"amount": amount,
 			}
-			nc.SIOServer.BroadcastToRoom("", "bcast", "donation_event", data)
-			// Calc donor duration with lock
+			nc.SocketHub.Broadcast("donation_event", data)
+			// Lock refund. Donor status is left to CheckMissedCallbacks: it goes by the hash of
+			// the receive block, so granting it here as well would count the donation twice.
 			lock, err := db.GetDB().Locker.Obtain(db.CTX, fmt.Sprintf("natricon:callback_lock:%s", hash), 100*time.Second, nil)
 			if err == redislock.ErrNotObtained {
 				return
@@ -113,11 +113,6 @@ func (nc NanoController) Callback(confirmationResponse net.ConfirmationResponse)
 				return
 			}
 			defer lock.Release(db.CTX)
-			durationDays := nc.calcDonorDurationDays(amount)
-			if durationDays > 0 {
-				glog.Infof("Giving donor status to %s for %d days", block["account"], durationDays)
-				db.GetDB().UpdateDonorStatus(hash, block["account"].(string), durationDays)
-			}
 			// Issue refund for odd raw amounts
 			asNano, err := utils.RawToNano(amount, false)
 			if err != nil {
@@ -176,7 +171,7 @@ func (nc NanoController) Callback(confirmationResponse net.ConfirmationResponse)
 	}
 }
 
-// Cron job for checking missed callbacks
+// Cron job that gives donor status for received donations
 func (nc NanoController) CheckMissedCallbacks() {
 	if nc.RPCClient == nil {
 		return

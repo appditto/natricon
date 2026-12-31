@@ -141,5 +141,10 @@ func (client RPCClient) MakeSendRequest(source string, destination string, amoun
 		glog.Errorf("Error unmarshaling response %s", err)
 		return nil, errors.New("Error")
 	}
+	// The wallet reports a failed send with a 200 and no block
+	if sendResponse.Block == "" {
+		glog.Errorf("Wallet didn't send %s: %s", id, response)
+		return nil, errors.New("wallet returned no block")
+	}
 	return &sendResponse, nil
 }

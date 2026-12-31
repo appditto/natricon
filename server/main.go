@@ -3,9 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
-	"math/rand"
 	"os"
-	"strconv"
 
 	"github.com/appditto/natricon/server/controller"
 	"github.com/appditto/natricon/server/image"
@@ -14,7 +12,6 @@ import (
 	"github.com/appditto/natricon/server/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/golang/glog"
-	socketio "github.com/googollee/go-socket.io"
 	"github.com/h2non/bimg"
 	"github.com/jasonlvhit/gocron"
 )
@@ -104,22 +101,9 @@ func main() {
 	router.TrustedPlatform = gin.PlatformCloudflare
 	router.Use(CorsMiddleware())
 
-	// Setup socket IO server
-	sio := socketio.NewServer(nil)
-	sio.OnConnect("/", func(s socketio.Conn) error {
-		s.SetContext("")
-		s.Join("bcast")
-		clientId, err := strconv.Atoi(s.ID())
-		if err != nil {
-			clientId = rand.Intn(1000)
-		}
-		s.Emit("connected", strconv.Itoa(clientId))
-		return nil
-	})
-	go sio.Serve()
-	defer sio.Close()
-	router.GET("/socket.io/*any", gin.WrapH(sio))
-	router.POST("/socket.io/*any", gin.WrapH(sio))
+	// Setup socket server, it tells the website about donations
+	socketHub := net.NewSocketHub()
+	router.GET("/socket.io/*any", gin.WrapH(socketHub))
 
 	// Setup channel for stats processing job
 	statsChan := make(chan *gin.Context, 100)
@@ -133,7 +117,7 @@ func main() {
 	// Setup nano controller
 	nanoController := controller.NanoController{
 		RPCClient:       rpcClient,
-		SIOServer:       sio,
+		SocketHub:       socketHub,
 		DonationAccount: utils.GetEnv("DONATION_ACCOUNT", ""),
 	}
 
