@@ -5,10 +5,10 @@
   "author": "Appditto LLC",
   "private": true,
   "scripts": {
-    "dev": "nuxt",
-    "build": "nuxt build",
+    "dev": "DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider nuxt",
+    "build": "DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider nuxt build",
     "start": "nuxt start",
-    "generate": "nuxt generate"
+    "generate": "DISABLE_V8_COMPILE_CACHE=1 NODE_OPTIONS=--openssl-legacy-provider nuxt generate"
   },
   "dependencies": {
     "@nuxtjs/axios": "^5.13.5",
@@ -26,5 +26,15 @@
     "@nuxtjs/tailwindcss": "^2.0.0",
     "sass": "~1.32.13",
     "sass-loader": "^8.0.2"
+  },
+  "overrides": {
+    "domutils": "^4.1.2",
+    "node-html-parser": {
+      "css-select": "^7.0.0"
+    },
+    "renderkid": {
+      ".": "^3.0.0",
+      "css-select": "^7.0.0"
+    }
   }
 }
