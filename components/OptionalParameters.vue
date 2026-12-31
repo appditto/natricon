@@ -95,7 +95,7 @@
             <div class="w-full flex flex-row flex-wrap justify-center items-center mt-2 mb-6">
                 <img
                     class="w-12 h-12"
-                    :src="require('~/assets/images/icons/arrow-down.svg')"
+                    src="~/assets/images/icons/arrow-down.svg"
                     alt="Arrow Down"
                 />
             </div>
@@ -117,7 +117,7 @@
             <div class="w-full flex flex-row flex-wrap justify-center items-center mt-6 mb-4">
                 <img
                     class="w-12 h-12"
-                    :src="require('~/assets/images/icons/arrow-down.svg')"
+                    src="~/assets/images/icons/arrow-down.svg"
                     alt="Arrow Down"
                 />
             </div>
@@ -131,12 +131,12 @@
             >
                 <img
                     class="max-w-xs w-full h-auto lg:hidden"
-                    :src="require('~/assets/images/illustrations/call-result-png-mobile.svg')"
+                    src="~/assets/images/illustrations/call-result-png-mobile.svg"
                     alt="Natrium Natricon Png Mobile"
                 />
                 <img
                     class="w-full h-auto hidden lg:block"
-                    :src="require('~/assets/images/illustrations/call-result-png-desktop.svg')"
+                    src="~/assets/images/illustrations/call-result-png-desktop.svg"
                     alt="Natrium Natricon Png Desktop"
                 />
             </div>

@@ -98,10 +98,10 @@
 <script>
 export default {
   props: {
-    serviceCount: Number,
-    uniqueServed: String,
-    uniqueClientsServed: String,
-    totalServed: String,
+    serviceCount: [Number, String],
+    uniqueServed: [Number, String],
+    uniqueClientsServed: [Number, String],
+    totalServed: [Number, String],
   },
   data() {
     return {
@@ -153,7 +153,7 @@ export default {
   transition: all 0.2s ease-out;
   transform-origin: bottom center;
 }
-.tooltipTransition-enter {
+.tooltipTransition-enter-from {
   opacity: 0;
   transform: translateY(1rem) scale(0.75);
 }

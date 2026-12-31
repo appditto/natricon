@@ -1,18 +1,18 @@
 module github.com/appditto/natricon/server
 
-go 1.22
+go 1.26.0
 
 require (
 	github.com/ajstarks/svgo v0.0.0-20211024235047-1546f124cd8b
 	github.com/bbedward/nano v0.0.0-20200816190148-07c73bdcaff6
 	github.com/bsm/redislock v0.9.4
 	github.com/gin-gonic/gin v1.10.0
-	github.com/golang/glog v1.2.1
+	github.com/golang/glog v1.2.5
 	github.com/google/uuid v1.6.0
 	github.com/googollee/go-socket.io v1.7.0
 	github.com/jasonlvhit/gocron v0.0.1
 	github.com/recws-org/recws v1.4.0
-	github.com/redis/go-redis/v9 v9.5.3
+	github.com/redis/go-redis/v9 v9.7.3
 	github.com/tdewolff/minify/v2 v2.20.34
 )
 
@@ -50,9 +50,9 @@ require (
 	github.com/pelletier/go-toml/v2 v2.2.2 // indirect
 	github.com/tdewolff/parse/v2 v2.7.15 // indirect
 	github.com/ugorji/go/codec v1.2.12 // indirect
-	golang.org/x/crypto v0.24.0 // indirect
-	golang.org/x/net v0.26.0 // indirect
-	golang.org/x/sys v0.21.0 // indirect
-	golang.org/x/text v0.16.0 // indirect
-	google.golang.org/protobuf v1.34.2 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
+	google.golang.org/protobuf v1.36.12 // indirect
 )

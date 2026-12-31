@@ -18,28 +18,28 @@
         <div class="w-1/2 md:w-1/4 p-3">
           <img
             class="w-full h-auto"
-            :src="require('~/assets/images/illustrations/badge-exchange.svg')"
+            src="~/assets/images/illustrations/badge-exchange.svg"
             alt="Exchange Badge"
           />
         </div>
         <div class="w-1/2 md:w-1/4 p-3">
           <img
             class="w-full h-auto"
-            :src="require('~/assets/images/illustrations/badge-service.svg')"
+            src="~/assets/images/illustrations/badge-service.svg"
             alt="Service Badge"
           />
         </div>
         <div class="w-1/2 md:w-1/4 p-3">
           <img
             class="w-full h-auto"
-            :src="require('~/assets/images/illustrations/badge-node.svg')"
+            src="~/assets/images/illustrations/badge-node.svg"
             alt="Node Badge"
           />
         </div>
         <div class="w-1/2 md:w-1/4 p-3">
           <img
             class="w-full h-auto"
-            :src="require('~/assets/images/illustrations/badge-donor.svg')"
+            src="~/assets/images/illustrations/badge-donor.svg"
             alt="Donor Badge"
           />
         </div>

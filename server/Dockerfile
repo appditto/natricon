@@ -7,8 +7,8 @@ WORKDIR /root
 # Update GO
 # Install GOLang
 RUN apt-get update && apt-get install -y wget \
-  && rm -rf /usr/local/go && wget -c https://dl.google.com/go/go1.22.4.linux-${TARGETARCH}.tar.gz -O - | tar -xz -C /usr/local \
-  && rm -rf go1.22.4.linux-${TARGETARCH}.tar.gz \
+  && rm -rf /usr/local/go && wget -c https://dl.google.com/go/go1.27.5.linux-${TARGETARCH}.tar.gz -O - | tar -xz -C /usr/local \
+  && rm -rf go1.27.5.linux-${TARGETARCH}.tar.gz \
   && rm -rf /var/lib/apt/lists/*
 ENV PATH="/usr/local/go/bin:${PATH}"
 

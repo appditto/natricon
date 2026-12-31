@@ -108,23 +108,23 @@
     </div>
     <img
       class="w-full h-auto mt-12 md:hidden"
-      :src="require('~/assets/images/illustrations/hero-mobile.svg')"
+      src="~/assets/images/illustrations/hero-mobile.svg"
       alt="Hero Mobile"
     />
     <img
       class="w-full h-auto mt-12 hidden md:block lg:hidden"
-      :src="require('~/assets/images/illustrations/hero-tablet.svg')"
+      src="~/assets/images/illustrations/hero-tablet.svg"
       alt="Hero Tablet"
     />
     <img
       class="w-full h-auto mt-12 hidden lg:block"
-      :src="require('~/assets/images/illustrations/hero-desktop.svg')"
+      src="~/assets/images/illustrations/hero-desktop.svg"
       alt="Hero Desktop"
     />
   </div>
 </template>
 <script>
-import { genAddress, validateAddress } from "~/plugins/address.js";
+import { genAddress, validateAddress } from "~/utils/address.js";
 export default {
   data() {
     return {
@@ -148,24 +148,26 @@ export default {
         }, 100);
         const getNatriconResult = async () => {
           try {
-            return await this.$axios.get(
+            return await $fetch(
               "https://natricon.com/api/v1/nano?svc=natricon.com&address=" +
-                ref.nanoAddress
+                ref.nanoAddress,
+              { responseType: "text" }
             );
           } catch (e) {
             console.error(e);
           }
         };
         const natriconResult = await getNatriconResult();
-        if (natriconResult.data) {
+        if (natriconResult) {
           ref.receivedNatricon = true;
           setTimeout(() => {
-            ref.$refs.natriconContainer.innerHTML = natriconResult.data;
+            ref.$refs.natriconContainer.innerHTML = natriconResult;
             ref.natriconLoading = false;
             ref.showAgainButton = true;
           }, 300);
         } else {
-          // Do something
+          ref.resetProcess();
+          ref.natriconLoading = false;
         }
       } else {
         ref.inputError = true;

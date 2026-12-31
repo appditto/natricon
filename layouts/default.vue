@@ -1,7 +1,7 @@
 <template>
   <div>
     <navbar />
-    <nuxt />
+    <slot />
     <n-footer />
   </div>
 </template>
@@ -12,20 +12,6 @@ export default {
   components: {
     Navbar,
     NFooter
-  },
-  head: {
-    link: [
-      {
-        rel: "stylesheet",
-        href: "https://use.typekit.net/ypc1kli.css"
-      },
-      // Mono Font
-      {
-        rel: "stylesheet",
-        href:
-          "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
-      }
-    ]
   }
 };
 </script>

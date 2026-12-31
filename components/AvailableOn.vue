@@ -3,13 +3,13 @@
     <!-- Right Illustration -->
     <img
       class="hidden md:block bg-illustration h-auto absolute right-0"
-      :src="require('~/assets/images/illustrations/natrium-and-nanocrawler-right.svg')"
+      src="~/assets/images/illustrations/natrium-and-nanocrawler-right.svg"
       alt="Background Illustration Right"
     />
     <!-- Left Illustration -->
     <img
       class="hidden md:block bg-illustration h-auto absolute left-0 bottom-0"
-      :src="require('~/assets/images/illustrations/natrium-and-nanocrawler-left.svg')"
+      src="~/assets/images/illustrations/natrium-and-nanocrawler-left.svg"
       alt="Background Illustration Left"
     />
     <!-- Main Part -->
@@ -45,7 +45,7 @@
         >
           <img
             class="w-full h-auto"
-            :src="require('~/assets/images/illustrations/natrium.svg')"
+            src="~/assets/images/illustrations/natrium.svg"
             alt="Natrium"
           />
         </a>
@@ -57,7 +57,7 @@
           >
             <img
               class="w-full h-auto"
-              :src="require('~/assets/images/illustrations/nanocrawler-account.svg')"
+              src="~/assets/images/illustrations/nanocrawler-account.svg"
               alt="Nanocrawler Account"
             />
           </a>
@@ -68,7 +68,7 @@
           >
             <img
               class="w-full h-auto"
-              :src="require('~/assets/images/illustrations/nanocrawler-send.svg')"
+              src="~/assets/images/illustrations/nanocrawler-send.svg"
               alt="Nanocrawler Send"
             />
           </a>

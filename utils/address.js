@@ -1,6 +1,6 @@
 import { blake2bFinal, blake2bInit, blake2bUpdate } from 'blakejs'
 
-import { nacl } from "~/plugins/nacl.js"
+import { nacl } from "~/utils/nacl.js"
 
 const ALPHABET = '13456789abcdefghijkmnopqrstuwxyz'
 

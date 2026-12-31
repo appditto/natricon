@@ -42,7 +42,7 @@
         <!-- Donate Dropdown -->
         <div
           :class="[isDropdownOpen ?'scale-y-100 border-black':'scale-y-0 border-transparent', donationSuccess && isDonationInitiated?'bg-lightGreen':'bg-white', isDropdownOpen && donationSuccess ? 'shadow-black':'', isDropdownOpen && !donationSuccess ?'shadow-lightPink':'']"
-          class="w-full md:w-144 absolute flex flex-col items-center max-w-128 border-4 transition-all transform origin-top duration-300 ease-out overflow-hidden mt-5 rounded-lg px-2 md:px-12 z-50"
+          class="w-full md:w-144 absolute flex flex-col items-center border-4 transition-all transform origin-top duration-300 ease-out overflow-hidden mt-5 rounded-lg px-2 md:px-12 z-50"
         >
           <!-- Go Back Button -->
           <button
@@ -54,7 +54,7 @@
               <div class="w-8 h-8 line bga-lightPink scaleY">
                 <img
                   class="w-full h-full"
-                  :src="require('~/assets/images/icons/back.svg')"
+                  src="~/assets/images/icons/back.svg"
                   alt="Back Icon"
                 />
               </div>
@@ -67,31 +67,31 @@
             <img
               v-if="donationSuccess && isDropdownOpen"
               class="w-32 h-32 my-4"
-              :src="require('~/assets/images/gifs/NatriconDonatePhase5.gif')"
+              src="~/assets/images/gifs/NatriconDonatePhase5.gif"
               alt="Natricon Donate 5"
             />
             <img
               v-else-if="donationAmount>2 && donationAmount<=10 && isDropdownOpen"
               class="w-32 h-32 my-4"
-              :src="require('~/assets/images/gifs/NatriconDonatePhase2.gif')"
+              src="~/assets/images/gifs/NatriconDonatePhase2.gif"
               alt="Natricon Donate 2"
             />
             <img
               v-else-if="donationAmount>10 && donationAmount<100 && isDropdownOpen"
               class="w-32 h-32 my-4"
-              :src="require('~/assets/images/gifs/NatriconDonatePhase3.gif')"
+              src="~/assets/images/gifs/NatriconDonatePhase3.gif"
               alt="Natricon Donate 3"
             />
             <img
               v-else-if="donationAmount>=100 && isDropdownOpen"
               class="w-32 h-32 my-4"
-              :src="require('~/assets/images/gifs/NatriconDonatePhase4.gif')"
+              src="~/assets/images/gifs/NatriconDonatePhase4.gif"
               alt="Natricon Donate 4"
             />
             <img
               v-else-if="isDropdownOpen"
               class="w-32 h-32 my-4"
-              :src="require('~/assets/images/gifs/NatriconDonatePhase1.gif')"
+              src="~/assets/images/gifs/NatriconDonatePhase1.gif"
               alt="Natricon Donate 1"
             />
             <div class="flex flex-row justify-center">
@@ -151,7 +151,7 @@
                 v-else-if="isDonationInitiated  && !donationSuccess"
                 class="flex flex-row flex-wrap justify-center items-center m-4 transition-all duration-200 ease-out"
               >
-                <div class="my-2" v-if="$device.isMobile">
+                <div class="my-2" v-if="isMobile">
                   <a :href="qrValue">
                     <button
                       class="btn btn-shadow-lightPink hover:text-lightPink w-full bg-black text-white font-medium text-xl rounded-full px-8 pt-1 pb-3"
@@ -167,7 +167,7 @@
                 <div class="flex flex-col m-4">
                   <h5
                     class="text-lg px-2 leading-tight"
-                  >{{$device.isMobile?'tap the button':'scan'}} to donate</h5>
+                  >{{isMobile?'tap the button':'scan'}} to donate</h5>
                   <h4 class="text-2xl font-bold break-all px-2">{{donationAmount + 0.001}} nano</h4>
                   <h6 class="text-xs px-2 opacity-50">
                     (the extra 0.001~ nano is for
@@ -197,14 +197,14 @@
       <div class="w-full max-w-lg md:max-w-full px-4 md:px-24 md:hidden mt-12">
         <img
           class="w-full h-auto"
-          :src="require('~/assets/images/illustrations/opensource-and-free-mobile.svg')"
+          src="~/assets/images/illustrations/opensource-and-free-mobile.svg"
           alt="Open-source and Free Mobile"
         />
       </div>
       <div class="w-full md:px-16 lg:px-24 mt-20 hidden md:block">
         <img
           class="w-full h-auto"
-          :src="require('~/assets/images/illustrations/opensource-and-free-desktop.svg')"
+          src="~/assets/images/illustrations/opensource-and-free-desktop.svg"
           alt="Open-source and Free Desktop"
         />
       </div>
@@ -212,21 +212,19 @@
   </div>
 </template>
 <script>
-import { mapState } from "vuex";
 import QrcodeVue from "qrcode.vue";
 import Big from "big.js";
-import Vue from "vue";
-import VueClipboard from "vue-clipboard2";
+import { connectSocket } from "~/utils/socket.js";
 
 const donationAddress =
   "nano_3natricon9grnc8caqkht19f1fwpz39r3deeyef66m3d4fch3fau7x5q57cj";
 
-VueClipboard.config.autoSetContainer = true; // add this line
-Vue.use(VueClipboard);
 export default {
   data() {
     return {
       address: donationAddress,
+      clientID: 0,
+      isMobile: false,
       isDropdownOpen: false,
       isDonationInitiated: false,
       donationAmountModifierBase: 0.001,
@@ -303,7 +301,7 @@ export default {
       return new Promise((resolve) => setTimeout(resolve, ms));
     },
     async doCopy() {
-      await this.$copyText(this.address);
+      await navigator.clipboard.writeText(this.address);
       this.isAddressCopied = true;
       await this.timeout(2000);
       this.isAddressCopied = false;
@@ -314,27 +312,25 @@ export default {
       }
     },
   },
-  computed: mapState(["clientID"]),
   mounted() {
-    this.socket = this.$nuxtSocket({
-      name: "natricon",
-      reconnection: true,
-      teardown: false,
+    this.isMobile = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(
+      navigator.userAgent
+    );
+    this.closeSocket = connectSocket("wss://natricon.com", {
+      connected: (data) => {
+        // Use ID sent from server as a donation modifier
+        this.clientID = parseInt(data) || 0;
+        if (this.isDonationInitiated) {
+          this.initiateDonationFor(this.donationAmount);
+        }
+      },
+      donation_event: (data) => {
+        this.handleAmountCallback(data.amount);
+      },
     });
-    let inst = this;
-    this.socket.on("connected", function (data) {
-      // Use ID sent from server as a donation modifier
-      inst.$store.commit("SET_ID", data);
-      if (inst.isDonationInitiated) {
-        this.qrValueAmountRaw = this.appendIdToRaw(
-          this.nanoToRaw(this.donationAmount)
-        );
-        this.qrValue = `nano:${donationAddress}?amount=${this.qrValueAmountRaw}`;
-      }
-    });
-    this.socket.on("donation_event", function (data) {
-      inst.handleAmountCallback(data.amount);
-    });
+  },
+  beforeUnmount() {
+    this.closeSocket();
   },
 };
 </script>

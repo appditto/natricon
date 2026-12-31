@@ -4,15 +4,15 @@
     id="navbar"
   >
     <div class="n-container flex flex-row justify-between items-center">
-      <nuxt-link class="relative" to="/">
+      <NuxtLink class="relative" to="/">
         <div class="w-36 md:w-40 h-auto line bga-cyan scaleY">
           <img
             class="w-full h-auto"
-            :src="require('~/assets/images/logos/natricon-logo.svg')"
+            src="~/assets/images/logos/natricon-logo.svg"
             alt="Natricon Logo"
           />
         </div>
-      </nuxt-link>
+      </NuxtLink>
       <div class="flex flex-row font-medium">
         <div class="relative">
           <a
@@ -22,9 +22,9 @@
           >github</a>
         </div>
         <div class="ml-6 mr-1 relative">
-          <nuxt-link to="/documentation">
+          <NuxtLink to="/documentation">
             <span class="text-lg md:text-xl line-2 bga-redPink scaleY">api</span>
-          </nuxt-link>
+          </NuxtLink>
         </div>
       </div>
     </div>

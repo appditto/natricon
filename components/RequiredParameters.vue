@@ -20,7 +20,7 @@
       <div class="w-full flex flex-row justify-center items-center mt-6 mb-2">
         <img
           class="w-12 h-12"
-          :src="require('~/assets/images/icons/arrow-down.svg')"
+          src="~/assets/images/icons/arrow-down.svg"
           alt="Arrow Down"
         />
       </div>
@@ -40,7 +40,7 @@
       <div class="w-full flex flex-row justify-center items-center mt-6 mb-2">
         <img
           class="w-12 h-12"
-          :src="require('~/assets/images/icons/arrow-down.svg')"
+          src="~/assets/images/icons/arrow-down.svg"
           alt="Arrow Down"
         />
       </div>
@@ -56,7 +56,7 @@
         <div class="w-72 h-auto mx-4 my-8 md:m-8">
           <img
             class="w-full h-auto"
-            :src="require('~/assets/images/illustrations/call-result-svg-desktop.svg')"
+            src="~/assets/images/illustrations/call-result-svg-desktop.svg"
             alt="Natrium Natricon Svg"
           />
         </div>

@@ -13,7 +13,7 @@
           <div class="line bga-yellow scaleY w-12 h-12">
             <img
               class="w-full h-full"
-              :src="require('~/assets/images/icons/twitter.svg')"
+              src="~/assets/images/icons/twitter.svg"
               alt="Twitter Icon"
             />
           </div>
@@ -26,7 +26,7 @@
           <div class="w-12 h-12 line bga-yellow scaleY">
             <img
               class="w-full h-full"
-              :src="require('~/assets/images/icons/medium.svg')"
+              src="~/assets/images/icons/medium.svg"
               alt="Medium Icon"
             />
           </div>
@@ -39,7 +39,7 @@
           <div class="w-12 h-12 line bga-yellow scaleY">
             <img
               class="w-full h-full"
-              :src="require('~/assets/images/icons/instagram.svg')"
+              src="~/assets/images/icons/instagram.svg"
               alt="Instagram Icon"
             />
           </div>
@@ -52,7 +52,7 @@
           <div class="w-12 h-12 line bga-yellow scaleY">
             <img
               class="w-full h-full"
-              :src="require('~/assets/images/icons/github.svg')"
+              src="~/assets/images/icons/github.svg"
               alt="GitHub Icon"
             />
           </div>
@@ -65,7 +65,7 @@
           <div class="w-32 h-auto line-2 bga-green scaleY">
             <img
               class="w-full h-full"
-              :src="require('~/assets/images/logos/appditto-logo.svg')"
+              src="~/assets/images/logos/appditto-logo.svg"
               alt="Appditto Logo"
             />
           </div>

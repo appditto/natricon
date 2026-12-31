@@ -3,13 +3,13 @@
     <!-- Right Illustration -->
     <img
       class="hidden md:block bg-illustration h-auto absolute right-0 opacity-15 md:opacity-100"
-      :src="require('~/assets/images/illustrations/natricon-formula-right.svg')"
+      src="~/assets/images/illustrations/natricon-formula-right.svg"
       alt="Background Illustration Right"
     />
     <!-- Left Illustration -->
     <img
       class="hidden md:block bg-illustration h-auto absolute left-0 bottom-0 opacity-15 md:opacity-100"
-      :src="require('~/assets/images/illustrations/natricon-formula-left.svg')"
+      src="~/assets/images/illustrations/natricon-formula-left.svg"
       alt="Background Illustration Left"
     />
     <!-- Main Part -->
@@ -31,36 +31,33 @@
       <div class="w-full max-w-md md:max-w-full px-16 md:px-24 md:hidden mt-8">
         <img
           class="w-full h-auto"
-          :src="require('~/assets/images/illustrations/natricon-formula-mobile.svg')"
+          src="~/assets/images/illustrations/natricon-formula-mobile.svg"
           alt="Natricon Formula Mobile"
         />
       </div>
       <div class="w-full md:px-16 lg:px-24 mt-12 hidden md:block">
         <img
           class="w-full h-auto"
-          :src="require('~/assets/images/illustrations/natricon-formula-desktop.svg')"
+          src="~/assets/images/illustrations/natricon-formula-desktop.svg"
           alt="Natricon Formula Desktop"
         />
       </div>
       <!-- Youtube Video -->
       <div class="w-full md:max-w-xl lg:max-w-4xl mt-16 md:mt-20 lg:mt-24">
-        <lazy-youtube-video
-          :iframeAttributes="{title: 'Introduction Video', allowfullscreen: true, frameborder: 0, allow: 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture'}"
+        <youtube-video
           class="w-full h-auto rounded-lg overflow-hidden border-3 lg:border-4 border-black"
-          alt="Introduction Video"
-          src="https://www.youtube.com/embed/ZtaTEqTtukk"
-          previewImageSize="hqdefault"
+          title="Introduction Video"
+          videoId="ZtaTEqTtukk"
         />
       </div>
     </div>
   </div>
 </template>
 <script>
-import LazyYoutubeVideo from "vue-lazy-youtube-video";
-import "vue-lazy-youtube-video/dist/style.css";
+import YoutubeVideo from "~/components/YoutubeVideo.vue";
 export default {
   components: {
-    LazyYoutubeVideo
+    YoutubeVideo
   }
 };
 </script>

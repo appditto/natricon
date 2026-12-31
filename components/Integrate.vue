@@ -9,22 +9,22 @@
         </span>?
       </h3>
       <h4 class="text-xl md:text-2xl text-center mt-3">let’s get you started. it’ll be a breeze.</h4>
-      <nuxt-link class="mx-3 mt-5" to="/documentation">
+      <NuxtLink class="mx-3 mt-5" to="/documentation">
         <button
           class="bg-black text-white hover:text-yellow btn-shadow-yellow font-medium text-xl rounded-full px-12 pt-1 pb-3"
         >let's start</button>
-      </nuxt-link>
+      </NuxtLink>
       <div class="w-full max-w-md md:max-w-full px-8 md:px-24 md:hidden mt-8">
         <img
           class="w-full h-auto"
-          :src="require('~/assets/images/illustrations/integrate-mobile.svg')"
+          src="~/assets/images/illustrations/integrate-mobile.svg"
           alt="Integrate Mobile"
         />
       </div>
       <div class="w-full md:px-8 lg:px-16 mt-16 hidden md:block">
         <img
           class="w-full h-auto"
-          :src="require('~/assets/images/illustrations/integrate-desktop.svg')"
+          src="~/assets/images/illustrations/integrate-desktop.svg"
           alt="Integrate Desktop"
         />
       </div>
